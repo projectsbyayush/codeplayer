@@ -1,0 +1,155 @@
+{
+  "name": "coderun",
+  "displayName": "CodeRun",
+  "description": "Run code files instantly with a single click. The fastest code runner for VS Code. Supports Python, JavaScript, TypeScript, Java, C, C++, Go, Rust, Ruby, PHP, and 50+ languages.",
+  "version": "1.0.0",
+  "publisher": "AyushPatil",
+  "author": {
+    "name": "Ayush Patil"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/projectsbyayush/coderun",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/projectsbyayush/coderun.git"
+  },
+  "bugs": {
+    "url": "https://github.com/projectsbyayush/coderun/issues"
+  },
+  "icon": "resources/logo.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "run",
+    "code",
+    "execute",
+    "play",
+    "terminal",
+    "quick run",
+    "code runner",
+    "run code",
+    "execute code",
+    "code executor",
+    "one click run",
+    "fast execution",
+    "python runner",
+    "javascript runner",
+    "java runner",
+    "c++ runner",
+    "go runner",
+    "rust runner",
+    "multi language",
+    "programming",
+    "developer tools",
+    "productivity",
+    "code execution",
+    "run file",
+    "script runner",
+    "compiler",
+    "interpreter"
+  ],
+  "galleryBanner": {
+    "color": "#7c3aed",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onLanguage:python",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:java",
+    "onLanguage:c",
+    "onLanguage:cpp",
+    "onLanguage:csharp",
+    "onLanguage:go",
+    "onLanguage:rust",
+    "onLanguage:ruby",
+    "onLanguage:php",
+    "onLanguage:swift",
+    "onLanguage:kotlin",
+    "onLanguage:r",
+    "onLanguage:scala",
+    "onLanguage:haskell",
+    "onLanguage:perl",
+    "onLanguage:lua",
+    "onLanguage:dart",
+    "onLanguage:elixir",
+    "onLanguage:erlang",
+    "onLanguage:julia",
+    "onLanguage:matlab",
+    "onLanguage:shellscript",
+    "onLanguage:bash",
+    "onLanguage:powershell",
+    "onLanguage:batch",
+    "onLanguage:sql",
+    "onLanguage:html",
+    "onLanguage:css",
+    "onLanguage:scss",
+    "onLanguage:less",
+    "onLanguage:json",
+    "onLanguage:yaml",
+    "onLanguage:markdown",
+    "onLanguage:dockerfile",
+    "onLanguage:makefile",
+    "onLanguage:cmake",
+    "onLanguage:fortran",
+    "onLanguage:pascal",
+    "onLanguage:assembly",
+    "onLanguage:nasm",
+    "onLanguage:v",
+    "onLanguage:nim",
+    "onLanguage:zig",
+    "onLanguage:odin",
+    "onLanguage:crystal",
+    "onLanguage:groovy",
+    "onLanguage:typescriptreact",
+    "onLanguage:javascriptreact",
+    "onLanguage:vue",
+    "onLanguage:svelte"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "lightningRunner.run",
+        "title": "Run File",
+        "icon": "./resources/play-green.svg"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "lightningRunner.run",
+          "when": "lightningRunner:supported",
+          "group": "navigation"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "lightningRunner.run",
+          "when": "lightningRunner:supported"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.56.0",
+    "sharp": "^0.35.1",
+    "typescript": "^5.3.0"
+  }
+}
