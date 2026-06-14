@@ -1,13 +1,13 @@
-# coderun
+# codeplayer
 
-Run code files instantly with a single click. Supports 50+ languages.
+Play code files instantly with a single click. Supports 50+ languages.
 
 Turn your code into lightning-fast execution directly from Visual Studio Code. Perfect for quick testing, learning, prototyping, and daily coding workflows.
 
 **Resources**
 
-GitHub: https://github.com/projectsbyayush/coderun<br>
-Report Issues: https://github.com/projectsbyayush/coderun/issues<br>
+GitHub: https://github.com/projectsbyayush/codeplayer<br>
+Report Issues: https://github.com/projectsbyayush/codeplayer/issues<br>
 License: MIT
 
 ---
@@ -34,7 +34,7 @@ A lightning-fast VS Code extension that adds a play button to your editor. Open 
 
 ## How It Works
 
-1. Click the green play button or press `Ctrl+Shift+P` and type "Run File"
+1. Click the green play button or press `Ctrl+Shift+P` and type "Play File"
 2. The extension detects your file's language automatically
 3. The file is saved (if dirty) and the optimal run command is sent to the terminal
 4. Output appears in the integrated terminal
@@ -43,8 +43,8 @@ A lightning-fast VS Code extension that adds a play button to your editor. Open 
 
 | Command | Description | Shortcut |
 |---------|-------------|----------|
-| Run File | Run the active file in the terminal | Click play button |
-| Run File (Command Palette) | Run via Command Palette | `Ctrl+Shift+P` → "Run File" |
+| Play File | Play the active file in the terminal | Click play button |
+| Play File (Command Palette) | Play via Command Palette | `Ctrl+Shift+P` → "Play File" |
 
 ## Supported Languages
 
@@ -111,8 +111,8 @@ A lightning-fast VS Code extension that adds a play button to your editor. Open 
 
 | Key | Action |
 |-----|--------|
-| Click play button | Run the active file |
-| `Ctrl+Shift+P` → "Run File" | Run via Command Palette |
+| Click play button | Play the active file |
+| `Ctrl+Shift+P` → "Play File" | Play via Command Palette |
 
 ## Installation
 
@@ -120,20 +120,20 @@ A lightning-fast VS Code extension that adds a play button to your editor. Open 
 
 1. Open VS Code
 2. Go to Extensions (`Ctrl+Shift+X`)
-3. Search for "CodeRun"
+3. Search for "CodePlayer"
 4. Click **Install**
 
 ### From VSIX
 
 ```bash
-code --install-extension AyushPatil.coderun-1.0.0.vsix
+code --install-extension AyushPatil.codeplayer-1.0.0.vsix
 ```
 
 ### From Source
 
 ```bash
-git clone https://github.com/projectsbyayush/coderun.git
-cd coderun
+git clone https://github.com/projectsbyayush/codeplayer.git
+cd codeplayer
 npm install
 npm run compile
 ```

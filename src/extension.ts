@@ -371,16 +371,16 @@ async function runFile(): Promise<void> {
 }
 
 export function activate(context: vscode.ExtensionContext): void {
-  const runCmd = vscode.commands.registerCommand('lightningRunner.run', runFile);
+  const runCmd = vscode.commands.registerCommand('codeplayer.run', runFile);
   context.subscriptions.push(runCmd);
 
   // Update context key so the play button only appears for supported files
   const updateContext = () => {
     const editor = vscode.window.activeTextEditor;
     if (editor && getLanguageConfig(editor.document)) {
-      vscode.commands.executeCommand('setContext', 'lightningRunner:supported', true);
+      vscode.commands.executeCommand('setContext', 'codeplayer:supported', true);
     } else {
-      vscode.commands.executeCommand('setContext', 'lightningRunner:supported', false);
+      vscode.commands.executeCommand('setContext', 'codeplayer:supported', false);
     }
   };
 

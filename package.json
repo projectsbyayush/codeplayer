@@ -1,20 +1,20 @@
 {
-  "name": "coderun",
-  "displayName": "CodeRun",
-  "description": "Run code files instantly with a single click. The fastest code runner for VS Code. Supports Python, JavaScript, TypeScript, Java, C, C++, Go, Rust, Ruby, PHP, and 50+ languages.",
+  "name": "codeplayer",
+  "displayName": "CodePlayer",
+  "description": "Play code files instantly with a single click. The fastest code player for VS Code. Supports Python, JavaScript, TypeScript, Java, C, C++, Go, Rust, Ruby, PHP, and 50+ languages.",
   "version": "1.0.0",
   "publisher": "AyushPatil",
   "author": {
     "name": "Ayush Patil"
   },
   "license": "MIT",
-  "homepage": "https://github.com/projectsbyayush/coderun",
+  "homepage": "https://github.com/projectsbyayush/codeplayer",
   "repository": {
     "type": "git",
-    "url": "https://github.com/projectsbyayush/coderun.git"
+    "url": "https://github.com/projectsbyayush/codeplayer.git"
   },
   "bugs": {
-    "url": "https://github.com/projectsbyayush/coderun/issues"
+    "url": "https://github.com/projectsbyayush/codeplayer/issues"
   },
   "icon": "resources/logo.png",
   "engines": {
@@ -26,6 +26,7 @@
     "Other"
   ],
   "keywords": [
+    "code player",
     "run",
     "code",
     "execute",
@@ -52,7 +53,8 @@
     "run file",
     "script runner",
     "compiler",
-    "interpreter"
+    "interpreter",
+    "code player"
   ],
   "galleryBanner": {
     "color": "#7c3aed",
@@ -116,23 +118,23 @@
   "contributes": {
     "commands": [
       {
-        "command": "lightningRunner.run",
-        "title": "Run File",
+        "command": "codeplayer.run",
+        "title": "Play File",
         "icon": "./resources/play-green.svg"
       }
     ],
     "menus": {
       "editor/title": [
         {
-          "command": "lightningRunner.run",
-          "when": "lightningRunner:supported",
+          "command": "codeplayer.run",
+          "when": "codeplayer:supported",
           "group": "navigation"
         }
       ],
       "editor/title/context": [
         {
-          "command": "lightningRunner.run",
-          "when": "lightningRunner:supported"
+          "command": "codeplayer.run",
+          "when": "codeplayer:supported"
         }
       ]
     }
