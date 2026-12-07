@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Fix PowerShell input being drawn at the old cursor position after clearing the terminal
+
 ## 1.0.1
 
 - Add optional `codeplayer.clearTerminalBeforeRun` setting

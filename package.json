@@ -2,7 +2,7 @@
   "name": "codeplayer",
   "displayName": "CodePlayer",
   "description": "Play code files instantly with a single click. The fastest code player for VS Code. Supports Python, JavaScript, TypeScript, Java, C, C++, Go, Rust, Ruby, PHP, and 50+ languages.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "AyushPatil",
   "author": {
     "name": "Ayush Patil"

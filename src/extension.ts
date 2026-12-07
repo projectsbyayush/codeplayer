@@ -363,6 +363,28 @@ function shouldClearTerminalBeforeRun(): boolean {
     .get<boolean>('clearTerminalBeforeRun', false);
 }
 
+function isPowerShellTerminal(terminal: vscode.Terminal): boolean {
+  const options = terminal.creationOptions;
+  const shellPath = 'shellPath' in options ? options.shellPath : undefined;
+  const shell = shellPath || vscode.env.shell;
+  return /(?:^|[\\/])(?:pwsh|powershell)(?:\.exe)?$/i.test(shell);
+}
+
+async function clearTerminal(terminal: vscode.Terminal): Promise<void> {
+  await vscode.commands.executeCommand('workbench.action.terminal.clear');
+
+  // VS Code's clear does not notify PowerShell/PSReadLine about the new
+  // cursor position, so the next command can be drawn at the old location.
+  // Ctrl+L makes PSReadLine redraw and resync before we send the command.
+  if (isPowerShellTerminal(terminal)) {
+    await vscode.commands.executeCommand(
+      'workbench.action.terminal.sendSequence',
+      { text: '\u000c' }
+    );
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+}
+
 async function runFile(): Promise<void> {
   const editor = vscode.window.activeTextEditor;
   if (!editor) {
@@ -394,7 +416,7 @@ async function runFile(): Promise<void> {
   // workbench.action.terminal.clear targets the active terminal, so show it
   // first and clear right before sending the run command.
   if (shouldClearTerminalBeforeRun()) {
-    await vscode.commands.executeCommand('workbench.action.terminal.clear');
+    await clearTerminal(terminal);
   }
 
   terminal.sendText(cmd, true);
