@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add optional `codeplayer.clearTerminalBeforeRun` setting
+- Reuse restored terminals after a VS Code reload instead of always creating a new one
+
 ## 1.0.0
 
 - Initial release

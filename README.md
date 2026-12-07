@@ -46,6 +46,12 @@ A lightning-fast VS Code extension that adds a play button to your editor. Open 
 | Play File | Play the active file in the terminal | Click play button |
 | Play File (Command Palette) | Play via Command Palette | `Ctrl+Shift+P` → "Play File" |
 
+## Settings
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| `codeplayer.clearTerminalBeforeRun` | `false` | Clear the terminal immediately before sending the run command |
+
 ## Supported Languages
 
 | Category | Languages |

@@ -332,12 +332,35 @@ function getDir(filePath: string): string {
   return filePath.replace(/\\/g, '/').split('/').slice(0, -1).join('/');
 }
 
+const TERMINAL_NAME = 'Lightning Runner';
+
 function getTerminal(): vscode.Terminal {
-  const existing = vscode.window.activeTerminal;
+  const active = vscode.window.activeTerminal;
+  if (active) {
+    return active;
+  }
+
+  // After a window reload, a restored terminal can be present in
+  // vscode.window.terminals while activeTerminal is still undefined.
+  // Prefer our own restored terminal, then fall back to any existing one
+  // so we don't create an unnecessary terminal tab.
+  const named = vscode.window.terminals.find((t) => t.name === TERMINAL_NAME);
+  if (named) {
+    return named;
+  }
+
+  const existing = vscode.window.terminals[0];
   if (existing) {
     return existing;
   }
-  return vscode.window.createTerminal('Lightning Runner');
+
+  return vscode.window.createTerminal(TERMINAL_NAME);
+}
+
+function shouldClearTerminalBeforeRun(): boolean {
+  return vscode.workspace
+    .getConfiguration('codeplayer')
+    .get<boolean>('clearTerminalBeforeRun', false);
 }
 
 async function runFile(): Promise<void> {
@@ -367,6 +390,13 @@ async function runFile(): Promise<void> {
   const cmd = config.command(filePath, dir);
   const terminal = getTerminal();
   terminal.show(true);
+
+  // workbench.action.terminal.clear targets the active terminal, so show it
+  // first and clear right before sending the run command.
+  if (shouldClearTerminalBeforeRun()) {
+    await vscode.commands.executeCommand('workbench.action.terminal.clear');
+  }
+
   terminal.sendText(cmd, true);
 }
 

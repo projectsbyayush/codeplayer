@@ -137,6 +137,16 @@
           "when": "codeplayer:supported"
         }
       ]
+    },
+    "configuration": {
+      "title": "CodePlayer",
+      "properties": {
+        "codeplayer.clearTerminalBeforeRun": {
+          "type": "boolean",
+          "default": false,
+          "description": "Clear the terminal immediately before sending the run command."
+        }
+      }
     }
   },
   "scripts": {
